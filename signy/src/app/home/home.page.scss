@@ -163,6 +163,72 @@
   50% { box-shadow: 0 3px 0 var(--signy-fox-deep), 0 0 0 4px rgba(242, 112, 26, 0.35); }
 }
 
+// ===== Zorrito que reacciona a tu racha =====
+.zorro-animo {
+  --globo-borde: var(--signy-mint);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &[data-estado='enojado'] { --globo-borde: var(--signy-fox); }
+  &[data-estado='cansado'] { --globo-borde: var(--signy-error); }
+  &[data-estado='congelado'] { --globo-borde: #8FD3FF; }
+}
+
+.zorro-cara {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(10, 21, 38, 0.45));
+
+  .zorro-animo[data-estado='feliz'] & { animation: zorro-salto 2.4s ease-in-out infinite; }
+  .zorro-animo[data-estado='enojado'] & { animation: zorro-pataleta 1.8s ease-in-out infinite; }
+}
+
+// Globo de diálogo con la colita apuntando al zorrito.
+.zorro-globo {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--signy-card);
+  border: 2px solid var(--globo-borde);
+  border-radius: var(--signy-radius);
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--signy-cream);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    background: var(--signy-card);
+    border-left: 2px solid var(--globo-borde);
+    border-bottom: 2px solid var(--globo-borde);
+    transform: translateY(-50%) rotate(45deg);
+  }
+}
+
+@keyframes zorro-salto {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes zorro-pataleta {
+  0%, 70%, 100% { transform: rotate(0); }
+  75% { transform: rotate(-6deg); }
+  80% { transform: rotate(6deg); }
+  85% { transform: rotate(-4deg); }
+  90% { transform: rotate(4deg); }
+}
+
 .logout-btn {
   width: 42px;
   height: 42px;
@@ -386,7 +452,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .node-ring, .stat-heart-low, .stat-fire-riesgo, .path-row, .unit-banner {
+  .node-ring, .stat-heart-low, .stat-fire-riesgo, .path-row, .unit-banner, .zorro-cara {
     animation: none !important;
     opacity: 1 !important;
   }

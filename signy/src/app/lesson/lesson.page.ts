@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { SupabaseService } from '../services/supabase';
 import { ContenidoService } from '../services/contenido';
 import { PreferenciasVideoService } from '../services/preferencias-video';
+import { IconoAppService } from '../services/icono-app';
 import { TtsService } from '../services/tts';
 import { Nivel, Subnivel, Sena, RachaHistorialDia } from '../data/db-types';
 import { SenaIconComponent } from '../shared/sena-icon/sena-icon.component';
@@ -220,6 +221,8 @@ export class LessonPage implements OnInit, OnDestroy {
   // ---- salir de la lección (botón atrás del teléfono y la X) ----
   private readonly alertCtrl = inject(AlertController);
   private readonly preferenciasVideo = inject(PreferenciasVideoService);
+  /** Para que el ícono del zorrito se ponga feliz apenas terminas la lección. */
+  private readonly iconoApp = inject(IconoAppService);
   /** Emparejar: todas las señas en movimiento a la vez (Ajustes → Rendimiento). */
   animarTodas = true;
   private readonly atras = inject(BotonAtrasService).paraPantalla(() => this.alPresionarAtras());
@@ -864,6 +867,7 @@ export class LessonPage implements OnInit, OnDestroy {
         this.contenidoService.actualizarStatsTrasLeccion(this.userId),
         this.contenidoService.avanzarNivelSiCorresponde(this.userId, this.nivel.id),
       ]);
+      this.iconoApp.actualizar(statsFinal).catch(() => {});
 
       if (nivelRecienCompletado) {
         this.mensajeNivel = MENSAJES_NIVEL[Math.floor(Math.random() * MENSAJES_NIVEL.length)];

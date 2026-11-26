@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Capacitor, PermissionState } from '@capacitor/core';
 import { EventoRacha } from '../data/db-types';
 import { PreferencesAdapter, LocalNotificationsAdapter } from './capacitor-plugins';
+import { EstadoZorro, iconoNotificacionZorro } from '../shared/animo-zorro';
 
 export interface NotifConfig {
   recordatorioActivado: boolean;
@@ -239,6 +240,7 @@ export class NotificationsService {
           title: mensaje.title.replace('{n}', String(rachaActual)),
           body: mensaje.body.replace('{n}', String(rachaActual)),
           channelId: 'recordatorios',
+          largeIcon: iconoNotificacionZorro('serio'),
           schedule: { on: { hour: horaNum, minute: minutoNum }, allowWhileIdle: true },
           isExactNotification: false,
           autoCancel: true,
@@ -262,6 +264,7 @@ export class NotificationsService {
           title: mensaje.title,
           body: mensaje.body,
           channelId: 'vidas',
+          largeIcon: iconoNotificacionZorro('feliz'),
           schedule: { at: cuando, allowWhileIdle: true },
           isExactNotification: false,
           autoCancel: true,
@@ -330,8 +333,8 @@ export class NotificationsService {
     medianoche.setHours(24, 0, 0, 0);
 
     const tiers = [
-      { hora: 21, minuto: 0, id: NotificationsService.ID_RACHA_RIESGO_TEMPRANO, pool: MENSAJES_RACHA_RIESGO_TEMPRANO },
-      { hora: 23, minuto: 0, id: NotificationsService.ID_RACHA_RIESGO_URGENTE, pool: MENSAJES_RACHA_RIESGO_URGENTE },
+      { hora: 21, minuto: 0, id: NotificationsService.ID_RACHA_RIESGO_TEMPRANO, pool: MENSAJES_RACHA_RIESGO_TEMPRANO, zorro: 'serio' as EstadoZorro },
+      { hora: 23, minuto: 0, id: NotificationsService.ID_RACHA_RIESGO_URGENTE, pool: MENSAJES_RACHA_RIESGO_URGENTE, zorro: 'enojado' as EstadoZorro },
     ];
 
     for (let i = 0; i < tiers.length; i++) {
@@ -341,7 +344,7 @@ export class NotificationsService {
       cuando.setHours(tier.hora, tier.minuto, 0, 0);
       const minutosEnEseMomento = Math.round((medianoche.getTime() - cuando.getTime()) / 60000);
 
-      await this.programarAlertaRachaRecurrente(tier.id, tier.hora, tier.minuto, tier.pool, rachaActual, minutosEnEseMomento);
+      await this.programarAlertaRachaRecurrente(tier.id, tier.hora, tier.minuto, tier.pool, tier.zorro, rachaActual, minutosEnEseMomento);
 
       // Esta hora ya pasó hoy: si es la última alerta y todavía queda un
       // margen real antes de medianoche, avisar también ahora mismo para
@@ -352,6 +355,7 @@ export class NotificationsService {
           await this.programarAlertaRachaUnica(
             NotificationsService.ID_RACHA_RIESGO_URGENTE_HOY,
             tier.pool,
+            tier.zorro,
             rachaActual,
             minutosRestantes,
             new Date(Date.now() + 5000)
@@ -371,6 +375,7 @@ export class NotificationsService {
     hora: number,
     minuto: number,
     pool: MensajeNotif[],
+    zorro: EstadoZorro,
     rachaActual: number,
     minutosRestantes: number
   ) {
@@ -384,6 +389,7 @@ export class NotificationsService {
           title: mensaje.title.replace('{n}', String(rachaActual)).replace('{t}', tiempoTexto),
           body: mensaje.body.replace('{n}', String(rachaActual)).replace('{t}', tiempoTexto),
           channelId: 'recordatorios',
+          largeIcon: iconoNotificacionZorro(zorro),
           schedule: { on: { hour: hora, minute: minuto }, allowWhileIdle: true },
           isExactNotification: false,
           autoCancel: true,
@@ -394,7 +400,7 @@ export class NotificationsService {
 
   /** Aviso de una sola vez para el caso puntual de "hoy ya pasaron las
    * 23:00 y recién ahora se sincroniza" — ver comentario de arriba. */
-  private async programarAlertaRachaUnica(id: number, pool: MensajeNotif[], rachaActual: number, minutosRestantes: number, cuando: Date) {
+  private async programarAlertaRachaUnica(id: number, pool: MensajeNotif[], zorro: EstadoZorro, rachaActual: number, minutosRestantes: number, cuando: Date) {
     await this.cancelar(id);
     const mensaje = this.elegir(pool);
     const tiempoTexto = this.formatearTiempoRestante(minutosRestantes);
@@ -405,6 +411,7 @@ export class NotificationsService {
           title: mensaje.title.replace('{n}', String(rachaActual)).replace('{t}', tiempoTexto),
           body: mensaje.body.replace('{n}', String(rachaActual)).replace('{t}', tiempoTexto),
           channelId: 'recordatorios',
+          largeIcon: iconoNotificacionZorro(zorro),
           schedule: { at: cuando, allowWhileIdle: true },
           isExactNotification: false,
           autoCancel: true,
@@ -443,6 +450,7 @@ export class NotificationsService {
           title: mensaje.title.replace('{n}', String(rachaActual)),
           body: mensaje.body.replace('{n}', String(rachaActual)).replace('{c}', congeladoresTexto),
           channelId: 'recordatorios',
+          largeIcon: iconoNotificacionZorro(evento.tipo === 'congelado' ? 'congelado' : 'triste'),
           schedule: { at: new Date(Date.now() + 3000), allowWhileIdle: true },
           isExactNotification: false,
           autoCancel: true,
@@ -466,6 +474,7 @@ export class NotificationsService {
           title: mensaje.title.replace('{n}', String(rachaActual)),
           body: mensaje.body.replace('{n}', String(rachaActual)),
           channelId: 'recordatorios',
+          largeIcon: iconoNotificacionZorro('serio'),
           schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true },
           isExactNotification: false,
           autoCancel: true,

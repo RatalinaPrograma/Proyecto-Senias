@@ -5,8 +5,10 @@ import { Router } from '@angular/router';
 import { SupabaseService } from '../services/supabase';
 import { ContenidoService } from '../services/contenido';
 import { NotificationsService } from '../services/notifications';
+import { IconoAppService } from '../services/icono-app';
 import { NivelConEstado, SubnivelConEstado, UserStats } from '../data/db-types';
 import { CachedSrcDirective } from '../shared/cached-src.directive';
+import { AnimoZorro, calcularAnimoZorro } from '../shared/animo-zorro';
 import { addIcons } from 'ionicons';
 import { flame, star, heart, checkmark, lockClosed, paw, logOutOutline, refresh, construct, videocam, arrowForward, hourglassOutline } from 'ionicons/icons';
 
@@ -27,6 +29,8 @@ export class HomePage {
   stats: UserStats | null = null;
   avatarUrl: string | null = null;
   esAdmin = false;
+  /** Cara y mensaje del zorrito según cómo va tu racha (ver shared/animo-zorro.ts). */
+  animo: AnimoZorro | null = null;
 
   // Se calculan una vez por carga en vez de en cada ciclo de change detection.
   totalSubniveles = 0;
@@ -38,6 +42,7 @@ export class HomePage {
     private supabaseService: SupabaseService,
     private contenidoService: ContenidoService,
     private notificationsService: NotificationsService,
+    private iconoApp: IconoAppService,
     private router: Router
   ) {}
 
@@ -73,6 +78,17 @@ export class HomePage {
         0
       );
       this.ultimaCarga = Date.now();
+
+      const hoy = this.contenidoService.fechaHoy();
+      this.animo = calcularAnimoZorro({
+        stats,
+        hoy,
+        ayer: this.contenidoService.sumarDias(hoy, -1),
+        ahora: new Date(),
+        minutosParaProximaVida: this.contenidoService.minutosParaProximaVida(stats),
+      });
+      // El mismo ánimo, pero en el ícono de la app (solo Android). No se espera.
+      this.iconoApp.actualizar(stats).catch(() => {});
 
       // No se espera esta llamada: si el permiso está "prompt" puede mostrar
       // el diálogo del sistema, y no queremos retrasar el resto de la carga
@@ -132,6 +148,7 @@ export class HomePage {
 
   async cerrarSesion() {
     await this.notificationsService.cancelarTodo();
+    await this.iconoApp.restablecer().catch(() => {});
     await this.supabaseService.signOut();
     this.router.navigate(['/auth/login']);
   }

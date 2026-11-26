@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { PermissionState } from '@capacitor/core';
+import { PermissionState, registerPlugin } from '@capacitor/core';
 import {
   LocalNotifications,
   ScheduleOptions,
@@ -64,5 +64,26 @@ export class TextToSpeechAdapter {
   }
   speak(options: TTSOptions) {
     return TextToSpeech.speak(options);
+  }
+}
+
+/** Plugin nativo propio (android/.../IconoZorroPlugin.java): cambia el ícono de la app. */
+export interface TramoIconoNativo {
+  /** Desde cuándo va esta cara (epoch en ms). */
+  desde: number;
+  /** Cara: 'feliz', 'serio', 'triste'... (alias IconoFeliz, IconoSerio... del manifest). */
+  icono: string;
+}
+
+interface IconoZorroPlugin {
+  programar(options: { plan: TramoIconoNativo[] }): Promise<void>;
+}
+
+const IconoZorro = registerPlugin<IconoZorroPlugin>('IconoZorro');
+
+@Injectable({ providedIn: 'root' })
+export class IconoZorroAdapter {
+  programar(plan: TramoIconoNativo[]): Promise<void> {
+    return IconoZorro.programar({ plan });
   }
 }

@@ -59,6 +59,12 @@
           <small>{{ vidas === 1 ? 'vida' : 'vidas' }}</small>
         </div>
       </div>
+
+      <!-- El zorrito reacciona a tu racha: feliz, serio, enojado, triste... -->
+      <div class="zorro-animo" *ngIf="animo" [attr.data-estado]="animo.estado">
+        <img class="zorro-cara" [src]="animo.imagen" [alt]="animo.descripcion" width="76" height="76" decoding="async" />
+        <p class="zorro-globo">{{ animo.mensaje }}</p>
+      </div>
     </div>
 
     <div class="overall-progress">

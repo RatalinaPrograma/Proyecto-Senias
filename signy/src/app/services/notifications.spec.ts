@@ -212,6 +212,7 @@ describe('NotificationsService', () => {
       expect(notif.id).toBe(1005);
       expect(notif.body).not.toContain('{c}');
       expect(notif.body).toContain('1 congelador'); // singular, no "1 congeladores"
+      expect(notif.largeIcon).toBe('zorro_congelado');
     });
 
     it('usa el pool de racha perdida cuando el evento es "perdida"', async () => {
@@ -221,6 +222,7 @@ describe('NotificationsService', () => {
 
       const [args] = localNotifSpy.schedule.calls.mostRecent().args;
       expect(args.notifications[0].title).not.toContain('{n}');
+      expect(args.notifications[0].largeIcon).toBe('zorro_triste');
     });
   });
 

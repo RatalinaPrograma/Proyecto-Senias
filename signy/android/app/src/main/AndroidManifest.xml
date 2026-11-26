@@ -18,13 +18,83 @@
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
             android:exported="true">
+            <!-- Sin intent-filter de LAUNCHER: el ícono del escritorio lo ponen los
+                 activity-alias de abajo, uno por cada cara del zorrito. -->
+        </activity>
 
+        <!--
+          Ícono que cambia según el ánimo del Zorrito Signy (ver IconoZorro.java).
+          Cada alias abre la misma MainActivity con otro ícono; solo uno está activo
+          a la vez. El nombre tiene que ser "Icono" + la cara con mayúscula, y el
+          ícono ic_zorro_<cara> lo genera resources/generar_iconos.py.
+          Para una cara nueva (ej. enojado): copia un bloque, cambia los nombres y
+          deja android:enabled="false".
+        -->
+        <activity-alias
+            android:name=".IconoFeliz"
+            android:targetActivity=".MainActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:label="@string/title_activity_main">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity-alias>
 
-        </activity>
+        <activity-alias
+            android:name=".IconoSerio"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_zorro_serio"
+            android:roundIcon="@mipmap/ic_zorro_serio_round"
+            android:label="@string/title_activity_main">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconoTriste"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_zorro_triste"
+            android:roundIcon="@mipmap/ic_zorro_triste_round"
+            android:label="@string/title_activity_main">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconoCongelado"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_zorro_congelado"
+            android:roundIcon="@mipmap/ic_zorro_congelado_round"
+            android:label="@string/title_activity_main">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Cambia el ícono con las alarmas del plan y lo reprograma tras reiniciar o actualizar. -->
+        <receiver
+            android:name=".CambioIconoReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -41,4 +111,6 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Para volver a programar el cambio de ícono del zorrito después de reiniciar el celular. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 </manifest>

@@ -4,6 +4,7 @@ import { HomePage } from './home.page';
 import { SupabaseService } from '../services/supabase';
 import { ContenidoService } from '../services/contenido';
 import { NotificationsService } from '../services/notifications';
+import { IconoAppService } from '../services/icono-app';
 import { NivelConEstado } from '../data/db-types';
 import { statsDePrueba, perfilDePrueba } from '../../testing/supabase-mock';
 
@@ -14,6 +15,7 @@ describe('HomePage', () => {
   let contenidoSpy: jasmine.SpyObj<ContenidoService>;
   let notificationsSpy: jasmine.SpyObj<NotificationsService>;
   let routerSpy: jasmine.SpyObj<Router>;
+  let iconoAppSpy: jasmine.SpyObj<IconoAppService>;
 
   const mapaDePrueba: NivelConEstado[] = [{
     id: 1, numero_nivel: 1, nombre: 'Nivel 1', descripcion: null, dificultad: null,
@@ -28,13 +30,17 @@ describe('HomePage', () => {
 
   beforeEach(async () => {
     supabaseSpy = jasmine.createSpyObj('SupabaseService', ['getUsuarioLocal', 'getProfile', 'signOut']);
-    contenidoSpy = jasmine.createSpyObj('ContenidoService', ['obtenerMapaDeAprendizaje', 'getMisStats', 'fechaHoy', 'minutosParaProximaVida']);
+    contenidoSpy = jasmine.createSpyObj('ContenidoService', ['obtenerMapaDeAprendizaje', 'getMisStats', 'fechaHoy', 'sumarDias', 'minutosParaProximaVida']);
     notificationsSpy = jasmine.createSpyObj('NotificationsService', ['sincronizar', 'avisarEventoRacha', 'cancelarTodo']);
     routerSpy = jasmine.createSpyObj('Router', ['navigate']);
+    iconoAppSpy = jasmine.createSpyObj('IconoAppService', ['actualizar', 'restablecer']);
+    iconoAppSpy.actualizar.and.resolveTo();
+    iconoAppSpy.restablecer.and.resolveTo();
 
     notificationsSpy.sincronizar.and.resolveTo();
     notificationsSpy.avisarEventoRacha.and.resolveTo();
     contenidoSpy.fechaHoy.and.returnValue('2026-09-08');
+    contenidoSpy.sumarDias.and.returnValue('2026-09-07');
     contenidoSpy.minutosParaProximaVida.and.returnValue(0);
 
     await TestBed.configureTestingModule({
@@ -43,6 +49,7 @@ describe('HomePage', () => {
         { provide: SupabaseService, useValue: supabaseSpy },
         { provide: ContenidoService, useValue: contenidoSpy },
         { provide: NotificationsService, useValue: notificationsSpy },
+        { provide: IconoAppService, useValue: iconoAppSpy },
         { provide: Router, useValue: routerSpy },
       ],
     }).compileComponents();
@@ -81,6 +88,8 @@ describe('HomePage', () => {
       expect(component.subnivelesCompletados).toBe(1);
       expect(component.avatarUrl).toBe('foto.png');
       expect(component.esAdmin).toBeTrue();
+      expect(component.animo?.estado).toBe('feliz'); // ya practicó hoy
+      expect(iconoAppSpy.actualizar).toHaveBeenCalled(); // y el ícono de la app también
       expect(component.error).toBe('');
       expect(component.cargando).toBeFalse();
     });
