@@ -1,14 +1,29 @@
 apply plugin: 'com.android.application'
 
+// Firma de la APK de release. Las claves NO van al repo: se leen de
+// android/keystore.properties (ignorado por git), con este formato:
+//   storeFile=signy-release.jks   (ruta relativa a la carpeta android/)
+//   storePassword=...
+//   keyAlias=signy
+//   keyPassword=...
+// Si el archivo no existe, la release sale sin firmar (igual compila).
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
 android {
     namespace = "io.ionic.starter"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.ionic.starter"
+        // ID público de la app (el que ve Android). El paquete Java sigue
+        // siendo io.ionic.starter (namespace): no hace falta mover el código.
+        applicationId "cl.signy.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
-        versionName "1.0"
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -20,8 +35,21 @@ android {
         // Robolectric (pruebas del ícono del zorrito) necesita el manifest y los recursos.
         unitTests.includeAndroidResources = true
     }
+    signingConfigs {
+        release {
+            if (keystoreProps['storeFile']) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
     buildTypes {
         release {
+            if (keystoreProps['storeFile']) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

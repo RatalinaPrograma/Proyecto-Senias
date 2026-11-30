@@ -1,7 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
 import { Sena } from '../data/db-types';
-import { MediaPipeManosService, URL_WASM_MEDIAPIPE, VERSION_TASKS_VISION } from './mediapipe-manos.service';
+import {
+  MediaPipeManosService, RUTA_MODELO_LOCAL, RUTA_WASM_LOCAL, URL_MODELO_MANOS, URL_WASM_MEDIAPIPE, VERSION_TASKS_VISION,
+} from './mediapipe-manos.service';
 import { ReconocedorSenasService, UMBRAL_APROBACION, unirEquivalentes } from './reconocedor.service';
 import { generarCaptura } from './testing/manos-sinteticas';
 import { MODELO_PARIDAD } from './testing/fixture-clasificador';
@@ -37,6 +39,25 @@ describe('motor-senas / MediaPipeManosService', () => {
     expect(await servicio.obtener()).toBe(falso);
     expect(crear).toHaveBeenCalledTimes(1);
     expect((crear.calls.argsFor(0)[1] as any).baseOptions.delegate).toBe('GPU');
+  });
+
+  it('carga el WASM y el modelo desde la app (sin internet)', async () => {
+    const wasm = spyOn(FilesetResolver, 'forVisionTasks').and.resolveTo({} as any);
+    const crear = spyOn(HandLandmarker, 'createFromOptions').and.resolveTo({} as any);
+    await servicio.obtener();
+    expect(wasm).toHaveBeenCalledOnceWith(new URL(RUTA_WASM_LOCAL, document.baseURI).href);
+    expect((crear.calls.argsFor(0)[1] as any).baseOptions.modelAssetPath).toBe(new URL(RUTA_MODELO_LOCAL, document.baseURI).href);
+  });
+
+  it('si los archivos de la app fallan, los descarga de internet', async () => {
+    const wasm = spyOn(FilesetResolver, 'forVisionTasks').and.callFake(async (ruta: string) => {
+      if (!ruta.startsWith('https://cdn.jsdelivr.net/')) throw new Error('no se encontró el WASM local');
+      return {} as any;
+    });
+    const crear = spyOn(HandLandmarker, 'createFromOptions').and.resolveTo({ cdn: true } as any);
+    expect(await servicio.obtener()).toEqual({ cdn: true } as any);
+    expect(wasm.calls.mostRecent().args[0]).toBe(URL_WASM_MEDIAPIPE);
+    expect((crear.calls.argsFor(0)[1] as any).baseOptions.modelAssetPath).toBe(URL_MODELO_MANOS);
   });
 
   it('si la GPU no está disponible, reintenta con CPU', async () => {

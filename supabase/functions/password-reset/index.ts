@@ -96,26 +96,46 @@ Deno.serve(async (req: Request) => {
       // emitió hace menos de COOLDOWN_SEGUNDOS, aunque siga vigente.
       const { data: filaExistente } = await admin
         .from('password_reset_codes')
-        .select('expires_at')
+        .select('expires_at, attempts')
         .eq('email', email)
         .maybeSingle();
 
+      // Intentos fallidos que se arrastran al código nuevo: si el código
+      // anterior sigue vigente, pedir otro NO reinicia el contador. Antes
+      // se reiniciaba a 0, así que alguien podía probar 5 códigos, pedir
+      // uno nuevo al minuto y seguir adivinando sin límite real.
+      let intentosPrevios = 0;
       if (filaExistente) {
-        const emitidoEnMs = new Date(filaExistente.expires_at).getTime() - CODE_TTL_MINUTOS * 60_000;
+        const venceEnMs = new Date(filaExistente.expires_at).getTime();
+        const emitidoEnMs = venceEnMs - CODE_TTL_MINUTOS * 60_000;
         const segundosDesdeEmitido = (Date.now() - emitidoEnMs) / 1000;
         if (segundosDesdeEmitido < COOLDOWN_SEGUNDOS) {
           const faltan = Math.ceil(COOLDOWN_SEGUNDOS - segundosDesdeEmitido);
           return json({ error: `Espera ${faltan} segundos antes de pedir otro código.` }, 429);
         }
+        if (venceEnMs > Date.now()) {
+          intentosPrevios = filaExistente.attempts ?? 0;
+          if (intentosPrevios >= MAX_INTENTOS) {
+            const minutos = Math.ceil((venceEnMs - Date.now()) / 60_000);
+            return json({ error: `Demasiados intentos. Espera ${minutos} minutos antes de pedir otro código.` }, 429);
+          }
+        }
       }
 
-      const code = String(Math.floor(100000 + Math.random() * 900000));
+      // Código de 6 dígitos con el generador criptográfico (Math.random no
+      // es seguro para secretos).
+      const aleatorio = new Uint32Array(1);
+      crypto.getRandomValues(aleatorio);
+      const code = String(100000 + (aleatorio[0] % 900000));
       const expires_at = new Date(Date.now() + CODE_TTL_MINUTOS * 60_000).toISOString();
 
       const { error: upsertError } = await admin
         .from('password_reset_codes')
-        .upsert({ email, code, expires_at, attempts: 0 });
-      if (upsertError) return json({ error: upsertError.message }, 500);
+        .upsert({ email, code, expires_at, attempts: intentosPrevios });
+      if (upsertError) {
+        console.error('password-reset upsert', upsertError);
+        return json({ error: 'No se pudo generar el código. Intenta de nuevo.' }, 500);
+      }
 
       // No revelamos si el email existe o no: se manda el código igual,
       // y si no hay usuario con ese correo, "confirm" fallará más adelante.
@@ -134,7 +154,10 @@ Deno.serve(async (req: Request) => {
         .select('*')
         .eq('email', email)
         .maybeSingle();
-      if (selectError) return json({ error: selectError.message }, 500);
+      if (selectError) {
+        console.error('password-reset select', selectError);
+        return json({ error: 'No se pudo verificar el código. Intenta de nuevo.' }, 500);
+      }
 
       const invalido = () => json({ error: 'Código inválido o expirado' }, 400);
 
@@ -161,6 +184,9 @@ Deno.serve(async (req: Request) => {
 
     return json({ error: 'Acción desconocida' }, 400);
   } catch (err) {
-    return json({ error: String(err) }, 500);
+    // El detalle (ej. la respuesta de EmailJS) queda en los logs de la
+    // función, no en la respuesta: no se le muestran datos internos a quien llama.
+    console.error('password-reset', err);
+    return json({ error: 'No se pudo procesar la solicitud. Intenta de nuevo en unos minutos.' }, 500);
   }
 });

@@ -11,9 +11,26 @@ export const URL_WASM_MEDIAPIPE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks
 export const URL_MODELO_MANOS =
   'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 
-function opciones(delegate: 'GPU' | 'CPU'): HandLandmarkerOptions {
+/**
+ * Copias dentro de la app (van en la APK): así la cámara no depende de
+ * descargar ~19 MB de internet la primera vez (WiFi de una feria, datos
+ * móviles) ni de ejecutar JS de un CDN externo. El WASM lo copia
+ * angular.json desde node_modules (siempre de la misma versión que el
+ * paquete) y el modelo está en src/assets/modelos/. Si algo falla al
+ * cargarlas (ej. un WebView sin SIMD, que necesita otra variante del
+ * WASM), se usa la descarga de internet de siempre.
+ */
+export const RUTA_WASM_LOCAL = 'assets/mediapipe/wasm';
+export const RUTA_MODELO_LOCAL = 'assets/modelos/hand_landmarker.task';
+
+/** Ruta absoluta respecto del <base href> (el WASM se carga desde un worker/script aparte). */
+function urlLocal(ruta: string): string {
+  return new URL(ruta, document.baseURI).href;
+}
+
+function opciones(modelo: string, delegate: 'GPU' | 'CPU'): HandLandmarkerOptions {
   return {
-    baseOptions: { modelAssetPath: URL_MODELO_MANOS, delegate },
+    baseOptions: { modelAssetPath: modelo, delegate },
     runningMode: 'VIDEO',
     numHands: 2,
     minHandDetectionConfidence: 0.5,
@@ -46,12 +63,21 @@ export class MediaPipeManosService {
   }
 
   private async crear(): Promise<HandLandmarker> {
-    const vision = await FilesetResolver.forVisionTasks(URL_WASM_MEDIAPIPE);
     try {
-      return await HandLandmarker.createFromOptions(vision, opciones('GPU'));
+      return await this.crearDesde(urlLocal(RUTA_WASM_LOCAL), urlLocal(RUTA_MODELO_LOCAL));
+    } catch (e) {
+      console.warn('MediaPipe: no se pudo cargar desde la app, se descarga de internet.', e);
+      return this.crearDesde(URL_WASM_MEDIAPIPE, URL_MODELO_MANOS);
+    }
+  }
+
+  private async crearDesde(wasm: string, modelo: string): Promise<HandLandmarker> {
+    const vision = await FilesetResolver.forVisionTasks(wasm);
+    try {
+      return await HandLandmarker.createFromOptions(vision, opciones(modelo, 'GPU'));
     } catch (e) {
       console.warn('MediaPipe: GPU no disponible, se usa CPU.', e);
-      return HandLandmarker.createFromOptions(vision, opciones('CPU'));
+      return HandLandmarker.createFromOptions(vision, opciones(modelo, 'CPU'));
     }
   }
 }
