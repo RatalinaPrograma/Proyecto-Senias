@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Privacidad de Signy</title>
+<meta name="description" content="Política de privacidad de Signy, la app para aprender Lengua de Señas Chilena jugando.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: una política legal que se lee como la app, clara y cercana
+   IDEA el camino de un dato en Signy: lo que se queda en tu celular y lo único que viaja
+   PICTURE diagrama celular → solo el puntaje → tu cuenta, con el video bloqueado en el camino
+   COLOUR tinta Signy #12213B, zorro #F2701A, menta #2CA6A4, blanco; noche #0A1526
+   TYPE Baloo 2 para títulos + Manrope para texto (las de la app)
+   LAYOUT banda azul con título y diagrama a lo ancho; abajo índice fijo a la izquierda y texto; en celular todo en una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0A1526);--ink:light-dark(#12213B,#F2F0EA);--muted:light-dark(#4A5874,#A7B6D3);--line:light-dark(#E2E7F0,#22355A);--card:light-dark(#F4F6FA,#12213B);--fox:#F2701A;--foxink:light-dark(#B84E0A,#FF9A52);--mint:light-dark(#1A7472,#4CC6C3);--navy:#12213B}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 'Manrope',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--foxink);text-underline-offset:3px}
+h1,h2,h3{font-family:'Baloo 2','Manrope',sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+.ancho{max-width:1180px;margin-inline:auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--navy);color:#F7F5F0;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);background-image:radial-gradient(ellipse 60% 70% at 85% 20%,rgba(242,112,26,.20),transparent 70%),radial-gradient(ellipse 50% 60% at 10% 90%,rgba(44,166,164,.16),transparent 70%)}
+.marca{display:flex;align-items:center;gap:12px;font:800 24px/1 'Baloo 2',sans-serif;color:#F7F5F0;text-decoration:none}
+.marca img{width:44px;height:44px;border-radius:50%;background:#F7F5F0;border:3px solid var(--fox)}
+.marca em{font-style:normal;color:var(--fox)}
+.cabecera{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cabecera small{color:#A7B6D3;font-size:14px}
+.titular{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+.titular h1{font-size:clamp(38px,5.4vw,58px)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:#DCE3F0;margin:16px 0 0;max-width:34em}
+.lead strong{color:#fff}
+.fecha{display:inline-block;margin-top:18px;font-size:14px;color:#A7B6D3}
+.flujo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:20px}
+.nodo{text-align:center}
+.nodo svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto 8px}
+.nodo b{display:block;font:800 18px/1.1 'Baloo 2',sans-serif;color:#fff}
+.nodo p{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:#C3CDE0}
+.nodo ul{list-style:none;padding:0;margin:8px 0 0;font-size:13.5px;line-height:1.5;color:#C3CDE0}
+.carriles{display:grid;gap:14px}
+.carril{position:relative;display:flex;align-items:center;justify-content:center;padding:6px 0}
+.carril::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(255,255,255,.28)}
+.carril.va::before{border-top:3px solid var(--fox)}
+.carril.va::after{content:"";position:absolute;right:-2px;top:50%;margin-top:-7px;border-left:12px solid var(--fox);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.ficha{position:relative;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.ficha.no{background:#2B3B5C;color:#C3CDE0;text-decoration:line-through;text-decoration-color:#FF7A6B;text-decoration-thickness:2px}
+.ficha.si{background:var(--fox);color:#fff}
+.ficha svg{width:18px;height:18px;flex:none}
+.nota-carril{text-align:center;font-size:12.5px;color:#A7B6D3;margin-top:-8px}
+.simple{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.punto{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:18px;background:var(--card)}
+.punto .ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--fox);color:#fff}
+.punto:nth-child(even) .ico{background:var(--mint)}
+.punto .ico svg{width:24px;height:24px}
+.punto b{display:block;font:800 18px/1.15 'Baloo 2',sans-serif}
+.punto p{margin:4px 0 0;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.cuerpo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.indice{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);font-size:14.5px}
+.indice b{display:block;font:800 17px 'Baloo 2',sans-serif;margin-bottom:6px}
+.indice ol{margin:0;padding-left:1.3em;line-height:1.9}
+.indice a{color:var(--muted);text-decoration:none}
+.indice a:hover{color:var(--foxink)}
+article{max-width:760px}
+article section{padding-block:22px;border-top:1px solid var(--line);scroll-margin-top:16px}
+article section:first-child{border-top:0;padding-top:0}
+article h2{font-size:clamp(26px,2.6vw,32px);margin-bottom:10px}
+article h3{font-size:19px;margin:18px 0 4px}
+article p,article li{max-width:68ch}
+article ul{padding-left:1.2em}
+article li{margin:4px 0}
+.destacado{border-radius:18px;padding:16px 18px;background:color-mix(in srgb,var(--mint) 12%,transparent);border:1px solid color-mix(in srgb,var(--mint) 35%,transparent);margin:14px 0}
+.tabla{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-top:1px solid var(--line)}
+thead th{border-top:0;background:var(--card);font-weight:800}
+td:first-child{font-weight:700}
+.pie{background:var(--navy);color:#C3CDE0;font-size:14.5px}
+.pie .ancho{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.pie a{color:#FF9A52}
+@media(max-width:1000px){.simple{grid-template-columns:repeat(2,minmax(0,1fr))}.cuerpo{grid-template-columns:minmax(0,1fr)}.indice{position:static;background:var(--card);border-radius:16px;padding:14px 18px}.indice ol{columns:2;column-gap:24px}}
+@media(max-width:860px){.titular{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flujo{grid-template-columns:minmax(0,1fr);padding:16px}.carril.va::after{display:none}.simple{grid-template-columns:minmax(0,1fr)}.indice ol{columns:1}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-top:1px solid var(--line)}.stack td{display:block;padding:3px 0;border:0}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--muted)}.stack td:first-child::before{display:none}.stack td:first-child{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="ancho">
+    <div class="cabecera">
+      <a class="marca" href="https://www.instagram.com/signy.cl/"><img src="data:image/webp;base64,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" alt=""><span>Sign<em>y</em></span></a>
+      <small>Aprende Lengua de Señas Chilena jugando</small>
+    </div>
+    <div class="titular">
+      <div>
+        <h1>Política de privacidad</h1>
+        <p class="lead"><strong>Lo esencial:</strong> la cámara y la inteligencia artificial trabajan dentro de tu celular, y las imágenes nunca se suben. Guardamos solo lo necesario para tu cuenta y tu progreso. No vendemos datos ni mostramos publicidad.</p>
+        <span class="fecha">Vigente desde el 30 de noviembre de 2026</span>
+      </div>
+      <figure class="flujo" aria-label="Qué sale de tu celular cuando practicas con la cámara">
+        <div class="nodo">
+          <svg viewBox="0 0 120 200" aria-hidden="true">
+            <rect x="12" y="4" width="96" height="192" rx="18" fill="#0A1526" stroke="#5A6B8E" stroke-width="3"/>
+            <rect x="20" y="20" width="80" height="160" rx="8" fill="#1B2E4E"/>
+            <path d="M28 34v-8h8M92 34v-8h-8M28 166v8h8M92 166v8h-8" fill="none" stroke="#F2701A" stroke-width="3" stroke-linecap="round"/>
+            <g fill="none" stroke="#4CC6C3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="60,150 46,141 37,128 31,117 26,106"/><polyline points="60,150 50,113 48,94 47,80 46,68"/><polyline points="50,113 60,111 70,113 79,119 60,150"/>
+              <polyline points="60,111 60,90 60,74 60,60"/><polyline points="70,113 72,94 73,80 74,69"/><polyline points="79,119 84,105 87,95 89,86"/>
+            </g>
+            <g fill="#F2701A"><circle cx="60" cy="150" r="3.6"/><circle cx="46" cy="141" r="3"/><circle cx="37" cy="128" r="3"/><circle cx="31" cy="117" r="3"/><circle cx="26" cy="106" r="3"/><circle cx="50" cy="113" r="3"/><circle cx="48" cy="94" r="3"/><circle cx="47" cy="80" r="3"/><circle cx="46" cy="68" r="3"/><circle cx="60" cy="111" r="3"/><circle cx="60" cy="90" r="3"/><circle cx="60" cy="74" r="3"/><circle cx="60" cy="60" r="3"/><circle cx="70" cy="113" r="3"/><circle cx="72" cy="94" r="3"/><circle cx="73" cy="80" r="3"/><circle cx="74" cy="69" r="3"/><circle cx="79" cy="119" r="3"/><circle cx="84" cy="105" r="3"/><circle cx="87" cy="95" r="3"/><circle cx="89" cy="86" r="3"/></g>
+          </svg>
+          <b>Tu celular</b>
+          <p>La IA mira 21 puntos de cada mano y decide si la seña está bien.</p>
+        </div>
+        <div class="carriles">
+          <div class="carril"><span class="ficha no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>Imagen de la cámara</span></div>
+          <p class="nota-carril">no se guarda ni se envía</p>
+          <div class="carril va"><span class="ficha si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>HOLA · 82 %</span></div>
+          <p class="nota-carril">solo viaja el resultado</p>
+        </div>
+        <div class="nodo">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <ellipse cx="60" cy="26" rx="40" ry="13" fill="#4CC6C3"/>
+            <path d="M20 26v68c0 7 18 13 40 13s40-6 40-13V26c0 7-18 13-40 13S20 33 20 26z" fill="#1F8482"/>
+            <path d="M20 50c0 7 18 13 40 13s40-6 40-13M20 74c0 7 18 13 40 13s40-6 40-13" fill="none" stroke="#4CC6C3" stroke-width="3"/>
+            <circle cx="88" cy="88" r="16" fill="#F2701A"/><path d="M81 88l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <b>Tu cuenta en Signy</b>
+          <ul><li>Nombre y usuario</li><li>Progreso y racha</li><li>Resultados de ejercicios</li></ul>
+        </div>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<section class="band" aria-label="Resumen">
+  <div class="ancho simple">
+    <div class="punto"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 11 5-3v8l-5-3"/><path d="M7 7V5a2 2 0 0 1 4 0v2"/></svg></span><div><b>Tu cámara se queda contigo</b><p>Las imágenes se procesan en el celular y se descartan al instante.</p></div></div>
+    <div class="punto"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/><path d="M3 3l18 18"/></svg></span><div><b>No vendemos tus datos</b><p>Ni los compartimos para fines comerciales. Nunca.</p></div></div>
+    <div class="punto"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><div><b>Sin publicidad ni rastreo</b><p>Signy no tiene anuncios ni herramientas que sigan lo que haces.</p></div></div>
+    <div class="punto"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><div><b>Bórrala cuando quieras</b><p>En Ajustes, “Eliminar mi cuenta” borra tu cuenta y tus datos.</p></div></div>
+  </div>
+</section>
+
+<div class="band" style="padding-top:0">
+  <div class="ancho cuerpo">
+    <nav class="indice" aria-label="Contenido">
+      <b>Contenido</b>
+      <ol>
+        <li><a href="#responsable">Quiénes somos</a></li>
+        <li><a href="#datos">Qué datos guardamos</a></li>
+        <li><a href="#camara">La cámara y la IA</a></li>
+        <li><a href="#visibilidad">Qué ven otras personas</a></li>
+        <li><a href="#terceros">Servicios que usamos</a></li>
+        <li><a href="#permisos">Permisos del celular</a></li>
+        <li><a href="#seguridad">Seguridad</a></li>
+        <li><a href="#conservacion">Cuánto tiempo y cómo borrar</a></li>
+        <li><a href="#derechos">Tus derechos</a></li>
+        <li><a href="#menores">Niñas, niños y adolescentes</a></li>
+        <li><a href="#dataset">Grabación de señas para la IA</a></li>
+        <li><a href="#cambios">Cambios a esta política</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ol>
+    </nav>
+    <article>
+      <section id="responsable">
+        <h2>Quiénes somos</h2>
+        <p>Signy es una app para aprender Lengua de Señas Chilena (LSCh) jugando. La desarrolla el equipo Signy (Fernanda Poblete, Catalina Gutiérrez, Benjamín Vallejos y Michael Ibáñez) como proyecto de título de Ingeniería en Informática en Duoc UC, Chile.</p>
+        <p>El equipo Signy es el responsable de los datos que describe esta política. Esta política aplica a la app de Signy para Android y a su versión web.</p>
+      </section>
+
+      <section id="datos">
+        <h2>Qué datos guardamos y para qué</h2>
+        <p>Solo pedimos lo que la app necesita para funcionar. Esto es todo lo que se guarda:</p>
+        <div class="tabla"><table class="stack">
+          <thead><tr><th>Dato</th><th>Para qué</th><th>Quién lo ve</th><th>Cuánto tiempo</th></tr></thead>
+          <tbody>
+            <tr><td>Correo y contraseña</td><td data-l="Para qué">Crear tu cuenta e iniciar sesión</td><td data-l="Quién lo ve">Nadie. La contraseña se guarda cifrada y ni el equipo puede leerla</td><td data-l="Cuánto tiempo">Mientras tengas cuenta</td></tr>
+            <tr><td>Nombre, nombre de usuario y foto de perfil</td><td data-l="Para qué">Mostrar tu perfil y que tus amigos te encuentren</td><td data-l="Quién lo ve">Otras personas con cuenta en Signy</td><td data-l="Cuánto tiempo">Mientras tengas cuenta</td></tr>
+            <tr><td>Progreso: lecciones, niveles, XP, racha, vidas, congeladores y logros</td><td data-l="Para qué">Guardar tu avance y el juego</td><td data-l="Quién lo ve">Tú. Tu racha y tu XP también las ven quienes te siguen, en su ranking</td><td data-l="Cuánto tiempo">Mientras tengas cuenta</td></tr>
+            <tr><td>Resultados de ejercicios</td><td data-l="Para qué">Saber qué señas te cuestan para repasarlas. Si acertaste y, en la cámara, el porcentaje de seguridad</td><td data-l="Quién lo ve">Tú</td><td data-l="Cuánto tiempo">Mientras tengas cuenta</td></tr>
+            <tr><td>A quién sigues y quién te sigue</td><td data-l="Para qué">Amigos, ranking y regalos de congeladores</td><td data-l="Quién lo ve">Tú y las personas involucradas</td><td data-l="Cuánto tiempo">Hasta que dejes de seguir o borres tu cuenta</td></tr>
+            <tr><td>Preferencias</td><td data-l="Para qué">Voz para leer en voz alta y hora del recordatorio diario</td><td data-l="Quién lo ve">Tú</td><td data-l="Cuánto tiempo">La voz, en tu cuenta. El recordatorio, solo en tu celular</td></tr>
+            <tr><td>Verificación en dos pasos (opcional)</td><td data-l="Para qué">Proteger tu cuenta con un código de tu app autenticadora</td><td data-l="Quién lo ve">Nadie</td><td data-l="Cuánto tiempo">Hasta que la desactives</td></tr>
+            <tr><td>Código para recuperar tu contraseña</td><td data-l="Para qué">Cambiar tu contraseña si la olvidas</td><td data-l="Quién lo ve">Solo tú, en tu correo</td><td data-l="Cuánto tiempo">Vence a los 15 minutos</td></tr>
+            <tr><td>Imágenes de la cámara</td><td data-l="Para qué">Reconocer tu seña al practicar</td><td data-l="Quién lo ve">Nadie: no salen de tu celular</td><td data-l="Cuánto tiempo">No se guardan</td></tr>
+          </tbody>
+        </table></div>
+        <p>No pedimos tu RUT, teléfono, dirección, ubicación, contactos ni fotos de tu galería (salvo la foto de perfil que tú elijas). Tampoco usamos tus datos para crear perfiles publicitarios.</p>
+      </section>
+
+      <section id="camara">
+        <h2>La cámara y la inteligencia artificial</h2>
+        <p>Cuando practicas una seña, la app usa la cámara para ver tus manos. El reconocimiento ocurre completo dentro de tu celular:</p>
+        <ul>
+          <li>Un modelo detecta 21 puntos de cada mano en cada imagen y otro modelo, entrenado por el equipo, decide qué seña hiciste.</li>
+          <li>Las imágenes se analizan en el momento y se descartan. No se graban, no se guardan y no se envían a ningún servidor.</li>
+          <li>Lo único que se guarda en tu cuenta es el resultado: la seña, si la aprobaste y el porcentaje de seguridad (por ejemplo, “HOLA · 82 %”).</li>
+          <li>La cámara solo se enciende en la práctica y se apaga al salir. Si no das permiso, puedes seguir usando el resto de la app.</li>
+        </ul>
+      </section>
+
+      <section id="visibilidad">
+        <h2>Qué ven otras personas</h2>
+        <ul>
+          <li><strong>Tu perfil</strong> (nombre, nombre de usuario y foto) lo pueden ver y buscar otras personas con cuenta en Signy. La foto se guarda en un espacio de archivos al que se accede con su enlace.</li>
+          <li><strong>Tu racha y tu XP</strong> las ven quienes te siguen, porque apareces en su ranking de amigos.</li>
+          <li><strong>Lo demás</strong> (correo, resultados, logros, preferencias) es solo tuyo.</li>
+        </ul>
+        <p>El equipo Signy administra la base de datos y puede acceder a ella para mantener la app y resolver problemas. En el panel de administración vemos estadísticas de uso agrupadas (por ejemplo, cuántas personas terminaron el nivel 1) y el top 10 de XP con su nombre.</p>
+      </section>
+
+      <section id="terceros">
+        <h2>Servicios que usamos</h2>
+        <p>Para funcionar, Signy se apoya en estos proveedores. Solo reciben lo necesario para su tarea y no pueden usarlo para otros fines:</p>
+        <ul>
+          <li><strong>Supabase:</strong> guarda las cuentas, la base de datos y los archivos (fotos de perfil y videos de las señas). Sus servidores pueden estar fuera de Chile.</li>
+          <li><strong>EmailJS:</strong> envía el correo con el código para recuperar tu contraseña. Recibe tu correo y el código.</li>
+          <li><strong>Google Fonts:</strong> entrega las tipografías de la app. Como en cualquier descarga, Google ve la dirección IP de tu conexión.</li>
+          <li><strong>jsDelivr y Google Cloud Storage:</strong> solo si falla la carga interna del reconocedor de manos, la app descarga de ahí los archivos del modelo. No se envía nada tuyo.</li>
+        </ul>
+        <div class="destacado">No usamos herramientas de analítica, publicidad ni rastreo, y no vendemos, arrendamos ni cedemos tus datos.</div>
+      </section>
+
+      <section id="permisos">
+        <h2>Permisos del celular</h2>
+        <ul>
+          <li><strong>Cámara:</strong> para practicar señas. Solo se usa en la práctica.</li>
+          <li><strong>Notificaciones:</strong> para el recordatorio diario de tu racha. Se programa en el mismo celular, sin servidores de por medio, y lo puedes apagar en Ajustes.</li>
+          <li><strong>Internet:</strong> para tu cuenta, las lecciones y los videos de las señas.</li>
+          <li><strong>Ejecutarse al encender el celular:</strong> solo para que el ícono del zorrito siga cambiando según tu racha después de reiniciar.</li>
+        </ul>
+      </section>
+
+      <section id="seguridad">
+        <h2>Cómo protegemos tus datos</h2>
+        <ul>
+          <li>Toda la comunicación entre la app y el servidor va cifrada (HTTPS).</li>
+          <li>La base de datos tiene reglas por usuario: cada persona solo puede leer y modificar lo suyo, y nadie puede darse permisos de administrador.</li>
+          <li>Las contraseñas se guardan cifradas y puedes activar la verificación en dos pasos en Ajustes.</li>
+          <li>Los datos que la app guarda en tu celular no se copian a respaldos en la nube.</li>
+        </ul>
+        <p>Ningún sistema es infalible. Si ocurriera un incidente que afecte tus datos, te avisaremos y tomaremos medidas para corregirlo.</p>
+      </section>
+
+      <section id="conservacion">
+        <h2>Cuánto tiempo los guardamos y cómo borrarlos</h2>
+        <p>Guardamos tus datos mientras tengas una cuenta. Puedes eliminarla cuando quieras desde <strong>Ajustes → Eliminar cuenta → Eliminar mi cuenta</strong>: se borran tu cuenta, tu perfil, tu foto, tu progreso y tus resultados. Los datos que la app guarda en tu celular se borran al desinstalarla.</p>
+        <p>Algunos datos pueden quedar por un tiempo limitado en las copias de seguridad del proveedor antes de eliminarse definitivamente.</p>
+      </section>
+
+      <section id="derechos">
+        <h2>Tus derechos</h2>
+        <p>De acuerdo con la legislación chilena de protección de datos personales (Ley N° 19.628 y Ley N° 21.719), tienes derecho a:</p>
+        <ul>
+          <li><strong>Acceso:</strong> saber qué datos tuyos tenemos.</li>
+          <li><strong>Rectificación:</strong> corregirlos. Tu nombre, usuario y foto los puedes cambiar tú mismo en tu perfil.</li>
+          <li><strong>Supresión:</strong> pedir que los borremos, o hacerlo tú eliminando tu cuenta.</li>
+          <li><strong>Oposición y bloqueo:</strong> pedir que dejemos de usar o suspendamos el uso de algún dato.</li>
+          <li><strong>Portabilidad:</strong> recibir una copia de tus datos en un formato que se pueda leer en un computador.</li>
+        </ul>
+        <p>Para ejercerlos, escríbenos (ver <a href="#contacto">Contacto</a>). Te responderemos en un plazo máximo de 30 días. No tiene costo.</p>
+      </section>
+
+      <section id="menores">
+        <h2>Niñas, niños y adolescentes</h2>
+        <p>Signy es para todo público. Si tienes menos de 14 años, pide a tu madre, padre o tutor que lea esta política y te autorice antes de crear una cuenta. Si un adulto responsable cree que un menor nos entregó datos sin autorización, puede escribirnos y los borraremos.</p>
+      </section>
+
+      <section id="dataset">
+        <h2>Grabación de señas para entrenar la IA</h2>
+        <p>Para que la IA aprenda nuevas señas, el equipo graba ejemplos con personas voluntarias (compañeros, docentes y personas de la comunidad sorda) que aceptan participar. Esto se hace solo desde el panel de administración del equipo, nunca con las prácticas de quienes usan la app.</p>
+        <ul>
+          <li>Se guardan solo las coordenadas de los puntos de las manos, nunca imágenes ni video.</li>
+          <li>Cada grabación lleva un apodo o iniciales, no el nombre real, y al usarlas para entrenar se reemplazan por códigos (p1, p2…).</li>
+          <li>Quien participó puede pedir que borremos sus grabaciones cuando quiera.</li>
+        </ul>
+      </section>
+
+      <section id="cambios">
+        <h2>Cambios a esta política</h2>
+        <p>Si cambiamos algo importante, lo avisaremos en la app o en nuestro Instagram y actualizaremos la fecha de vigencia al inicio de esta página.</p>
+      </section>
+
+      <section id="contacto">
+        <h2>Contacto</h2>
+        <p>Si tienes dudas sobre tu privacidad o quieres ejercer tus derechos, escríbenos por mensaje directo a <a href="https://www.instagram.com/signy.cl/">@signy.cl en Instagram</a>.</p>
+        <p>Si no quedas conforme con nuestra respuesta, puedes acudir a la Agencia de Protección de Datos Personales de Chile.</p>
+      </section>
+    </article>
+  </div>
+</div>
+
+<footer class="pie band">
+  <div class="ancho">
+    <span>Signy · Proyecto de título · Ingeniería en Informática · Duoc UC 2026</span>
+    <a href="https://www.instagram.com/signy.cl/">Instagram @signy.cl</a>
+  </div>
+</footer>
+</body>
+</html>

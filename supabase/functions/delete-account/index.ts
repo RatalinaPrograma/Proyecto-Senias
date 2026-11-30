@@ -57,6 +57,18 @@ Deno.serve(async (req: Request) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
     );
 
+    // La foto de perfil vive en Storage (avatars/<userId>/...), fuera de la
+    // base de datos, así que el "on delete cascade" no la alcanza: se borra
+    // aquí. Si falla, se sigue igual con el borrado de la cuenta.
+    try {
+      const { data: archivos } = await clienteAdmin.storage.from('avatars').list(userId);
+      if (archivos?.length) {
+        await clienteAdmin.storage.from('avatars').remove(archivos.map((a) => `${userId}/${a.name}`));
+      }
+    } catch (e) {
+      console.error('delete-account: no se pudo borrar la foto de perfil', e);
+    }
+
     const { error: deleteError } = await clienteAdmin.auth.admin.deleteUser(userId);
     if (deleteError) {
       return new Response(JSON.stringify({ error: deleteError.message }), {
